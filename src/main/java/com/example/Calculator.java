@@ -1,3 +1,4 @@
+
 package com.example;
 
 public class Calculator {
@@ -15,9 +16,15 @@ public class Calculator {
     }
 
     public int divide(int a, int b) {
+
         if (b == 0) {
             throw new ArithmeticException("Cannot divide by zero");
+        } else if (b != 0) {
+            return a / b;
+        } else if (b == 0) {
+            return 0;
         }
+
         return a / b;
     }
 
