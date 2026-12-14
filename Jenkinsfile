@@ -1,14 +1,12 @@
-
 pipeline {
     agent any
 
     tools {
-        jdk 'JDK'
-        maven 'Maven'
+        jdk 'jdk-25'
+        maven 'maven3'
     }
 
     stages {
-
         stage('Checkout') {
             steps {
                 checkout scm
@@ -46,7 +44,6 @@ pipeline {
         always {
             junit testResults: 'target/surefire-reports/*.xml',
                   allowEmptyResults: true
-
             archiveArtifacts artifacts: 'target/*.jar',
                              allowEmptyArchive: true
         }
